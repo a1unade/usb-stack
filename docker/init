@@ -1,0 +1,20 @@
+#!/bin/sh
+mount -t devtmpfs devtmpfs /dev
+exec </dev/console >/dev/console 2>&1
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+export PATH=/bin HOME=/root TERM=linux
+export PS1='usb-stack:~# '
+cd /root
+modprobe xhci_pci || echo 'ERROR: USB controller could not be loaded'
+insmod /usb_stack.ko || echo 'ERROR: usb_stack.ko could not be loaded'
+echo
+echo 'USB stack lab | key: 0627:0001 (QEMU tablet)'
+echo 'Host terminal: make key-in | make key-out | make key-status'
+echo 'Guest terminal: kernel_stack --help | usb-list | dmesg'
+echo 'Exit: poweroff -f'
+echo
+setsid cttyhack /bin/sh -i
+poweroff -f

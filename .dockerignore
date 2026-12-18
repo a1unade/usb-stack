@@ -1,0 +1,12 @@
+.git
+*.zip
+*.o
+*.ko
+*.mod*
+.*.cmd
+src/**/*.o
+src/**/.*.cmd
+kernel_stack
+docs
+README.md
+dist
