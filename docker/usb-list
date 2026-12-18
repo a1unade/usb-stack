@@ -1,0 +1,8 @@
+#!/bin/sh
+for device in /sys/bus/usb/devices/*; do
+    [ -r "$device/idVendor" ] || continue
+    vid=$(cat "$device/idVendor")
+    pid=$(cat "$device/idProduct")
+    product=$(cat "$device/product" 2>/dev/null || true)
+    printf '%s:%s %s\n' "$vid" "$pid" "$product"
+done
